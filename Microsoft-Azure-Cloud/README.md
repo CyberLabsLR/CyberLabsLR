@@ -10,4 +10,4 @@ In diesem Bereich dokumentiere ich meine praktischen Erfahrungen mit verschieden
 
 ### Microsoft Defender XDR
 
-[Microsoft Defender XDR Lab](Microsoft-Defender-XDR/README.md)
+[Microsoft Defender Lab](Microsoft%20Defender/README.md)
