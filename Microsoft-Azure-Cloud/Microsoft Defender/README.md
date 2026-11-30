@@ -21,7 +21,7 @@ Im Microsoft Defender XDR Portal wurde der Alert "Attempt to turn off Microsoft 
 <p align="center">
   <img src="images/DefenseEvasion_AlertPage_01.png" width="60%">
   <br>
-  <em>Microsoft Defender XDR – Alert Overview</em>
+  <em>Alert Overview</em>
 </p>
 
 ### Analyse der Alert Timeline
@@ -31,7 +31,7 @@ In der Alert Timeline ist ersichtlich, dass der Prozess "powershell_ise.exe" ver
 <p align="center">
   <img src="images/DefenseEvasion_AlertTimeline_02.png" width="60%">
   <br>
-  <em>Alert Timeline – Versuch zur Deaktivierung von Microsoft Defender Antivirus</em>
+  <em>Alert Timeline</em>
 </p>
 
 ### Mögliche Gegenmassnahmen
@@ -41,5 +41,5 @@ In der Alert Timeline ist ersichtlich, dass der Prozess "powershell_ise.exe" ver
 <p align="center">
   <img src="images/DefenseEvasion_Device_03.png" width="60%">
   <br>
-  <em>Microsoft Defender XDR – Verfügbare Incident-Response-Massnahmen</em>
+  <em>Incident-Response-Massnahmen</em>
 </p>
