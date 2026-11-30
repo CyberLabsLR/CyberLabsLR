@@ -8,4 +8,6 @@ In diesem Bereich dokumentiere ich meine praktischen Erfahrungen mit verschieden
 
 [Microsoft Sentinel Lab](Microsoft-Sentinel/README.md)
 
+### Microsoft Defender XDR
 
+[Microsoft Defender XDR Lab](Microsoft-Defender-XDR/README.md)
