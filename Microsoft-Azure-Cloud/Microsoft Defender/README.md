@@ -11,6 +11,12 @@
    - [Analyse der Beweise](#analyse-der-beweise)
    - [Analyse des Angriffsvorgangs](#analyse-des-angriffsvorgangs)
    - [Mögliche Gegenmassnahmen](#mögliche-gegenmassnahmen-1)
+4. [Credential Access – Mimikatz](#credential-access--mimikatz)
+   - [Analyse des Mimikatz Alerts](#analyse-des-mimikatz-alerts)
+   - [Analyse der betroffenen Entitäten](#analyse-der-betroffenen-entitäten)
+   - [Analyse der Alert Timeline](#analyse-der-alert-timeline-1)
+   - [Mögliche Gegenmassnahmen](#mögliche-gegenmassnahmen-2)
+
 
 
 # Microsoft Defender XDR
@@ -101,3 +107,41 @@ Im Process Tree ist zu sehen, dass "powershell.exe" über eine Remote-Session au
 Da ein möglicher UAC-Bypass erkannt wurde, sollten zunächst die ausgeführten PowerShell-Befehle und die veränderten Registry-Einträge überprüft werden. Bei einem bestätigten Angriff sollte der betroffene Client isoliert und die manipulierten Registry-Einträge nach Sicherung der Beweise entfernt werden. Zusätzlich sollten die Berechtigungen des betroffenen Benutzerkontos und die Aktivitäten innerhalb der Remote-Session untersucht werden. Um solche Angriffe zu erschweren, sollten Benutzer nach dem Least-Privilege-Prinzip arbeiten, Windows regelmässig aktualisiert und verdächtige Registry-Änderungen überwacht werden.
 
 
+
+## Credential Access (Mimikatz)
+
+Bei Credential Access versuchen Angreifer, an Zugangsdaten wie Passwörter, Passwort-Hashes oder Kerberos-Tickets zu gelangen. Damit können sie sich als andere Benutzer ausgeben, weitere Systeme kompromittieren oder ihre Berechtigungen ausweiten. Ein bekanntes Werkzeug dafür ist Mimikatz, mit dem unter anderem Anmeldedaten aus dem Speicher des Windows-Prozesses LSASS (Local Security Authority Subsystem Service) ausgelesen werden können. 
+
+### Analyse des Mimikatz Alerts
+
+Im Microsoft Defender XDR Portal wurde der Alert "Mimikatz credential theft tool" mit dem Schweregrad High untersucht. Betroffen ist der Client "vm-evil-xdr", dessen Risiko ebenfalls als High eingestuft wurde. Der Alert gehört zur Kategorie Credential Access und wurde durch Microsoft Defender for Endpoint erkannt (MITRE-ATT&CK, T1003.001 – OS Credential Dumping: LSASS Memory). In der Alert Chain sind zwei zusammenhängende Mimikatz Erkennungen sichtbar, was auf mehrere Versuche zum Diebstahl von Zugangsdaten hinweist.
+
+<p align="center">
+  <img src="images/CredentialAccess_Overview_08.png" width="70%">
+  <br>
+  <em>Alert Overview</em>
+</p>
+
+### Analyse der betroffenen Entitäten
+
+Unter den Alert Details wird der Prozess "powershell_ise.exe" mit der PID 14660 angezeigt, dessen Ausführung von Defender blockiert wurde. Zusätzlich sind die IP-Adresse "86.121.239.219" und das betroffene Gerät "vm-evil-xdr" ersichtlich. Als beteiligter Benutzer wird "xdrinvestigator" aufgeführt. 
+
+<p align="center">
+  <img src="images/CredentialAccess_Details_09.png" width="70%">
+  <br>
+  <em>Alert Details</em>
+</p>
+
+### Analyse der Alert Timeline
+
+In der Alert Timeline sind zwei Versuche zu sehen, Zugangsdaten aus dem LSASS-Prozess auszulesen. Beim ersten Versuch wurde über PowerShell ein Mimikatz-Skript geladen und mit "Invoke-Mimikatz -DumpCreds" ausgeführt. Beim zweiten Versuch wurde "rundll32.exe" zusammen mit "comsvcs.dll" verwendet, um über die Funktion "MiniDump" einen Speicherabzug des LSASS-Prozesses zu erstellen. Beide Methoden könnten einem Angreifer ermöglichen, gespeicherte Zugangsdaten oder Passwort-Hashes auszulesen. Microsoft Defender erkannte beide Versuche und verhinderte deren Ausführung.
+
+<p align="center">
+  <img src="images/CredentialAccess_AlertTimeline_10.png" width="70%">
+  <br>
+  <em>Alert Timeline</em>
+</p>
+
+### Mögliche Gegenmassnahmen
+
+Da gezielte Versuche zum Auslesen von Zugangsdaten erkannt wurden, sollte der betroffene Client genauer untersucht und bei Verdacht auf eine aktive Kompromittierung vom Netzwerk isoliert werden. Zusätzlich sollten die beteiligten PowerShell-Prozesse, Benutzerkonten und Netzwerkverbindungen überprüft werden. Falls Zugangsdaten abgegriffen worden sein könnten, sollten betroffene Passwörter zurückgesetzt und aktive Sitzungen widerrufen werden. 
